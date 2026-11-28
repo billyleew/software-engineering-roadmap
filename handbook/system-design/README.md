@@ -17,7 +17,9 @@ For every case, use **Read → Understand → Challenge → Design → Implement
 
 **Rule:** no Kafka, Kubernetes, CQRS, event sourcing, Redis, sharding or microservices merely because the case is called "system design." Each choice must address a measured constraint.
 
-## Two complementary tracks
+## Three complementary tracks
+
+- **Concept fundamentals:** [technology-agnostic curriculum](FUNDAMENTALS.md), linking mechanisms and trade-offs to measurable experiments. Learn concepts before selecting tools.
 
 - **Real-world architecture case studies:** examine how complex products and infrastructure are described in engineering writeups; separate published facts from educational hypotheses.
 - **Hands-on system design labs:** implement smaller, measurable versions of their underlying architectural problems. The same case may involve multiple labs.
