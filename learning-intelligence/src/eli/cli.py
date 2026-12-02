@@ -41,6 +41,12 @@ def main(argv=None) -> int:
     multi.add_argument("--sources", default=default_sources(), help="Source registry JSON")
     source_list = commands.add_parser("sources", help="Show registry sources and their status")
     source_list.add_argument("--sources", default="config/sources.example.json", help="Source registry JSON")
+    commands.add_parser("today", help="Show daily study assignment")
+    commands.add_parser("progress", help="Show lesson completion")
+    completed = commands.add_parser("complete", help="Mark a lesson reviewed")
+    completed.add_argument("slug")
+    web = commands.add_parser("serve", help="Start local study reader")
+    web.add_argument("--port", type=int, default=8765)
     args = parser.parse_args(argv)
     try:
         if args.command == "sources":
@@ -49,8 +55,22 @@ def main(argv=None) -> int:
             return 0
         path = Path(args.db)
         path.parent.mkdir(parents=True, exist_ok=True)
+        if args.command == "serve":
+            from .study_web import serve
+            serve(path, args.port)
+            return 0
         with connect(path) as db:
-            if args.command == "add-url":
+            if args.command in ("today", "progress", "complete"):
+                from .study import today, progress, complete
+                if args.command == "today":
+                    result = today(db)
+                    result["local_url"] = "http://127.0.0.1:8765/lesson/" + result["slug"]
+                elif args.command == "progress":
+                    result = progress(db)
+                else:
+                    complete(db, args.slug)
+                    result = {"completed": args.slug}
+            elif args.command == "add-url":
                 result = {"added": store(db, url=args.url, title=args.title, source=args.source)}
             elif args.command == "fetch":
                 result = ingest_feed(db, args.url, source=args.source)
