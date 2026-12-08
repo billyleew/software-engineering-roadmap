@@ -12,6 +12,10 @@ LESSONS = (
  ("retries", "Retries and failure handling", "Retries improve recovery from transient failures but amplify load. Bound attempts, distinguish permanent failures, and make effects idempotent.", "Run the V0.2 poison-event test and explain why a permanent error should not be retried indefinitely.", "https://github.com/billyleew/software-engineering-roadmap/blob/feat/platform-engineering-sre-handbook/pocs/kafka-event-inbox/V0.2.md"),
  ("architecture", "Ports and adapters", "Application policy depends on contracts rather than concrete transport or persistence. Introduce abstractions where substitution or testing benefits justify them.", "Compare the fake repository test with the PostgreSQL integration test. Explain what each proves.", "https://github.com/billyleew/software-engineering-roadmap/blob/feat/platform-engineering-sre-handbook/handbook/system-design/ARCHITECTURE-TO-CODE.md"),
 )
+from .event_curriculum import LESSONS as EVENT_LESSONS
+
+LESSONS += EVENT_LESSONS
+
 def initialize(db):
     db.executescript("""CREATE TABLE IF NOT EXISTS study_progress(
       slug TEXT PRIMARY KEY, completed_at TEXT NOT NULL);
